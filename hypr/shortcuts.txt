@@ -17,6 +17,9 @@ Alt + Shift + Tab      Previous window (this workspace)
 Super + Left-drag      Move window
 Super + Right-drag     Resize window
 ── Workspaces ───────────────────────────────────────
+Super + W              Go to / create named workspace
+Super + Shift + W      Move window to named workspace
+Super + Ctrl + W       Rename current workspace
 Super + 1…0            Go to workspace 1–10
 Super + Shift + 1…0    Move window to workspace 1–10
 Super + Mouse wheel    Next / previous workspace

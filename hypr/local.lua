@@ -58,3 +58,10 @@ hl.config({ general = { gaps_out = 5, gaps_in = 2 } })
 
 -- Window title bars (hyprbars plugin); inactive until the plugin is installed
 require("bars")
+
+-- Ion3-style named workspaces (hypr/scripts/workspace.sh): type part of a name to jump,
+-- or a new name to create one. Shift+Enter uses the typed text even if something matches.
+local wsScript = os.getenv("HOME") .. "/.config/hypr/scripts/workspace.sh"
+hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(wsScript .. " go"),     { description = "Go to / create named workspace" })
+hl.bind(mainMod .. " + SHIFT + W",  hl.dsp.exec_cmd(wsScript .. " move"),   { description = "Move window to named workspace" })
+hl.bind(mainMod .. " + CTRL + W",   hl.dsp.exec_cmd(wsScript .. " rename"), { description = "Rename current workspace" })
