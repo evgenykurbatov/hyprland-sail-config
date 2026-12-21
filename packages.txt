@@ -1,0 +1,37 @@
+# Debian packages this setup uses. Install with:
+#   sudo apt install $(grep -v '^#' packages.txt)
+
+# Compositor and its ecosystem
+hyprland
+hyprlock
+hypridle
+hyprpaper
+hyprpolkitagent
+
+# Plugins (loaded from hypr/bars.lua)
+hyprland-plugin-hyprbars
+
+# Bar, launcher, notifications
+waybar
+fuzzel
+sway-notification-center
+
+# Screenshots, clipboard, hardware keys
+grim
+slurp
+wl-clipboard
+brightnessctl
+playerctl
+
+# Tray applets and settings tools
+blueman
+network-manager-applet
+pavucontrol
+nwg-look
+
+# Apps bound to keys
+gnome-console
+nautilus
+
+# Fonts (Waybar icons)
+fonts-font-awesome

@@ -1,0 +1,41 @@
+# hyprland-sail-config
+
+Hyprland desktop config for `sail` (Debian, Hyprland 0.57, Lua config).
+
+## Layout
+
+| In repo | Linked as | How |
+|---|---|---|
+| `hypr/` | `~/.config/hypr` | whole folder |
+| `waybar/` | `~/.config/waybar` | whole folder |
+| `fuzzel/` | `~/.config/fuzzel` | whole folder (app menu, Super + R) |
+| `fontconfig/60-hyprland-sail.conf` | `~/.config/fontconfig/conf.d/60-hyprland-sail.conf` | drop-in, sits next to your own `fonts.conf` |
+| `environment.d/60-hyprland-sail-locale.conf` | `~/.config/environment.d/60-hyprland-sail-locale.conf` | drop-in |
+| `packages.txt` | | Debian packages, including plugins |
+
+Inside `hypr/`:
+
+- `hyprland.lua`: the upstream example config (monitor, look, default binds)
+- `local.lua`: personal changes: keyboard, locale, autostart, extra binds, gaps
+- `bars.lua`: window title bars (hyprbars plugin), skipped if the plugin isn't installed
+- `hyprlock.conf`: lock screen
+- `shortcuts.txt`: list shown by Super + ?; update it when binds change
+
+## Install on a new machine
+
+```sh
+sudo apt install $(grep -v '^#' packages.txt)
+./install.sh
+```
+
+`install.sh` creates the links. Anything already in the way is renamed to `*.bak-<date>`, not deleted.
+
+## After editing
+
+| Changed | Apply with |
+|---|---|
+| `hypr/*.lua` | saved files reload on their own, or `hyprctl reload` |
+| `waybar/*` | `pkill -SIGUSR2 waybar` |
+| `fuzzel/*` | nothing, next time the menu opens |
+| `fontconfig/*` | `fc-cache -f`, then restart apps |
+| `environment.d/*` | log out and back in |

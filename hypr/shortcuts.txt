@@ -1,0 +1,34 @@
+── Apps ─────────────────────────────────────────────
+Super + Q              Terminal (GNOME Console)
+Super + R              App menu (fuzzel)
+Super + E              File manager (Nautilus)
+Super + N              Notification panel
+Super + L              Lock screen
+Super + ?              This shortcut list
+── Windows ──────────────────────────────────────────
+Super + C              Close window
+Super + V              Toggle floating / tiled
+Super + P              Pseudo-tile
+Super + J              Toggle split direction
+Super + B              Show / hide title bars
+Super + Arrows         Move focus
+Alt + Tab              Next window (this workspace)
+Alt + Shift + Tab      Previous window (this workspace)
+Super + Left-drag      Move window
+Super + Right-drag     Resize window
+── Workspaces ───────────────────────────────────────
+Super + 1…0            Go to workspace 1–10
+Super + Shift + 1…0    Move window to workspace 1–10
+Super + Mouse wheel    Next / previous workspace
+Super + S              Show / hide scratchpad
+Super + Shift + S      Move window to scratchpad
+3-finger swipe         Switch workspace (touchpad)
+── System ───────────────────────────────────────────
+Print                  Screenshot area → clipboard
+Shift + Print          Full screenshot → ~/Pictures/Screenshots
+Super + Space          Switch layout US ↔ RU
+Super + M              LOG OUT of Hyprland
+── Terminal (kgx) ───────────────────────────────────
+Ctrl + Shift + T       New tab
+Ctrl + Shift + C / V   Copy / Paste
+Ctrl + + / - / 0       Zoom in / out / reset

@@ -1,0 +1,85 @@
+/* ~/.config/waybar/style.css: styling for the vertical bar */
+* {
+    font-family: "Font Awesome 6 Free", "Adwaita Sans", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(30, 30, 30, 0.85);
+    border-right: 2px solid rgba(100, 114, 125, 0.5);
+    color: #dddddd;
+}
+
+tooltip {
+    background-color: rgba(30, 30, 30, 0.95);
+    border: 1px solid #555;
+}
+
+/* Workspaces: stacked at the top */
+#workspaces {
+    margin-top: 6px;
+}
+
+#workspaces button {
+    padding: 4px 0;
+    margin: 1px 4px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #aaaaaa;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#workspaces button.active {
+    background-color: #33ccff;
+    color: #1e1e1e;
+}
+
+#workspaces button.urgent {
+    background-color: #e0443e;
+    color: #ffffff;
+}
+
+/* All widgets on the lower part */
+#language,
+#pulseaudio,
+#backlight,
+#network,
+#cpu,
+#memory,
+#battery,
+#clock,
+#tray,
+#custom-power {
+    padding: 5px 0;
+    margin: 0 4px;
+    border-radius: 6px;
+}
+
+#language     { color: #00ff99; font-weight: bold; }
+#pulseaudio.muted { color: #777777; }
+#network.disconnected { color: #e0443e; }
+#battery.charging, #battery.plugged { color: #3eb04e; }
+#battery.warning:not(.charging)  { color: #e8b130; }
+#battery.critical:not(.charging) { color: #ffffff; background-color: #e0443e; }
+
+#clock {
+    font-weight: bold;
+    font-size: 13px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+#custom-power {
+    margin-bottom: 6px;
+    color: #e0443e;
+}
+
+#custom-power:hover,
+#pulseaudio:hover,
+#language:hover {
+    background: rgba(255, 255, 255, 0.1);
+}

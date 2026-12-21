@@ -1,0 +1,60 @@
+-- ~/.config/hypr/local.lua: loaded by `require("local")` at the end of hyprland.lua
+-- (written by user-setup.sh, Migration.md §4.3). Edit freely; it is never overwritten.
+-- Hyprland >= 0.55 uses Lua config; API reference: /usr/share/hypr/stubs/hl.meta.lua
+
+-- Keyboard: US + RU, switch with Super+Space
+hl.config({
+    input = {
+        kb_layout  = "us,ru",
+        kb_options = "grp:win_space_toggle",
+    },
+})
+
+-- UTF-8 locale for apps started from Hyprland (system default LANG=C breaks Cyrillic)
+hl.env("LANG", "en_US.UTF-8")
+
+-- Wayland hints for toolkits
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
+
+-- Session services that GNOME Shell would normally start
+hl.on("hyprland.start", function()
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("gnome-keyring-daemon --start --components=secrets,ssh")
+    hl.exec_cmd("swaync")
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("hypridle")
+    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("nm-applet --indicator")
+    hl.exec_cmd("blueman-applet")
+    hl.exec_cmd(os.getenv("HOME") .. "/.dropbox-dist/dropboxd")
+end)
+
+local mainMod = "SUPER"
+
+-- Screenshots (grim + slurp), notification panel, lock
+hl.bind("Print",           hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
+hl.bind("SHIFT + Print",   hl.dsp.exec_cmd([[grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png]]))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+
+-- Shortcut reminder popup: Super + ? (Shift + /). Edit ~/.config/hypr/shortcuts.txt to change the list.
+hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd(
+    "fuzzel --dmenu --prompt='Shortcuts: ' --font=monospace:size=10 --width=60 --lines=30 < "
+    .. os.getenv("HOME") .. "/.config/hypr/shortcuts.txt"
+), { description = "Show shortcut reminder" })
+
+-- Alt+Tab: focus the next window on this workspace
+hl.bind("ALT + Tab", hl.dsp.window.cycle_next(), { description = "Next window" })
+
+-- Alt+Shift+Tab: focus the previous window on this workspace
+hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }), { description = "Previous window" })
+
+-- Thinner gaps: 5 px at screen edges, ~5 px between windows (gaps_in is added on each side, so 2+2 = 4 px)
+hl.config({ general = { gaps_out = 5, gaps_in = 2 } })
+
+-- Window title bars (hyprbars plugin); inactive until the plugin is installed
+require("bars")
