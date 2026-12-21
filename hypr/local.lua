@@ -41,10 +41,10 @@ hl.bind("SHIFT + Print",   hl.dsp.exec_cmd([[grim ~/Pictures/Screenshots/$(date 
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
--- Shortcut reminder popup: Super + ? (Shift + /). Edit ~/.config/hypr/shortcuts.txt to change the list.
+-- Shortcut reminder popup: Super + ? (Shift + /), two columns.
+-- Edit ~/.config/hypr/shortcuts.txt to change the list ("── Name" lines start sections).
 hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd(
-    "fuzzel --dmenu --prompt='Shortcuts: ' --font=monospace:size=10 --width=60 --lines=30 < "
-    .. os.getenv("HOME") .. "/.config/hypr/shortcuts.txt"
+    os.getenv("HOME") .. "/.config/hypr/scripts/shortcuts.py"
 ), { description = "Show shortcut reminder" })
 
 -- Alt+Tab: focus the next window on this workspace
@@ -58,6 +58,9 @@ hl.config({ general = { gaps_out = 5, gaps_in = 2 } })
 
 -- Window title bars (hyprbars plugin); inactive until the plugin is installed
 require("bars")
+
+-- Tabbed windows (Hyprland groups)
+require("tabs")
 
 -- Ion3-style named workspaces (hypr/scripts/workspace.sh): type part of a name to jump,
 -- or a new name to create one. Shift+Enter uses the typed text even if something matches.
