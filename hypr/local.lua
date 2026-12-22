@@ -3,8 +3,9 @@
 -- Hyprland >= 0.55 uses Lua config; API reference: /usr/share/hypr/stubs/hl.meta.lua
 
 -- Keyboard: US + RU, switch with Super+Space.
--- Click to focus (follow_mouse = 2: hovering a window only lets you scroll it);
--- Super + Shift + F switches to focus-follows-mouse and back.
+-- Click to focus by default (follow_mouse = 2: hovering a window only lets you scroll it),
+-- and the pointer stays put when the keyboard moves focus (no_warps).
+-- Super + Shift + F switches to focus-follows-mouse (pointer jumps to the focused window) and back.
 -- Touchpad scrolls "naturally" (content moves with the fingers); TrackPoint and mice don't.
 hl.config({
     input = {
@@ -13,12 +14,16 @@ hl.config({
         follow_mouse = 2,
         touchpad     = { natural_scroll = true },
     },
+    cursor = { no_warps = true },
 })
 
 local focusFollowsMouse = false
 hl.bind("SUPER + SHIFT + F", function()
     focusFollowsMouse = not focusFollowsMouse
-    hl.config({ input = { follow_mouse = focusFollowsMouse and 1 or 2 } })
+    hl.config({
+        input  = { follow_mouse = focusFollowsMouse and 1 or 2 },
+        cursor = { no_warps = not focusFollowsMouse },
+    })
     local msg = focusFollowsMouse and "Focus follows mouse" or "Click to focus"
     hl.exec_cmd("swayosd-client --custom-message '" .. msg .. "' --custom-icon input-mouse-symbolic"
         .. " || notify-send '" .. msg .. "'")
