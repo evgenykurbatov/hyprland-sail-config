@@ -62,7 +62,7 @@ hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }), { descr
 
 -- Thin gaps, borders and corners: 1 px at screen edges, 1 px gaps_in (added on each side, so 2 px between windows)
 hl.config({
-    general    = { gaps_out = 1, gaps_in = 1, border_size = 1 },
+    general    = { gaps_out = 1, gaps_in = 1, border_size = 2 },
     decoration = { rounding = 1, rounding_power = 1 },
 })
 
