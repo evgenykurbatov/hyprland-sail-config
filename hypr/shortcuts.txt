@@ -38,6 +38,13 @@ Super + Shift + S      Move window to scratchpad
 Print                  Screenshot area → clipboard
 Shift + Print          Full screenshot → ~/Pictures/Screenshots
 Super + Space          Switch layout US ↔ RU
+F1 / F2 / F3           Mute / volume down / up
+F4                     Microphone on / off
+F5 / F6                Brightness down / up
+F7                     Display settings
+F8                     Airplane mode on / off
+F9                     Notification panel
+Fn + Esc               Fn Lock (F-keys without Fn)
 Super + M              LOG OUT of Hyprland
 ── Terminal (kgx)
 Ctrl + Shift + T       New tab

@@ -19,6 +19,7 @@ Inside `hypr/` (load order: [`hypr/README.md`](hypr/README.md)):
 - `hyprland.lua`: the upstream example config (monitor, look, default binds)
 - `local.lua`: personal changes: keyboard, locale, autostart, extra binds, gaps
 - `tabs.lua`: tabbed windows (Hyprland groups) and their keys
+- `fnkeys.lua`: ThinkPad Fn row (volume, mic, brightness with swayosd bar, F7–F9)
 - `workspaces.lua`: fixed named workspaces (number + name), always present
 - `bars.lua`: window title bars (hyprbars plugin), skipped if the plugin isn't installed
 - `hyprlock.conf`: lock screen

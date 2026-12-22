@@ -16,6 +16,7 @@ waybar
 fuzzel
 rofi
 sway-notification-center
+swayosd
 
 # Screenshots, clipboard, hardware keys
 grim
@@ -29,6 +30,8 @@ blueman
 network-manager-applet
 pavucontrol
 nwg-look
+nwg-displays
+rfkill
 
 # Apps bound to keys
 gnome-console

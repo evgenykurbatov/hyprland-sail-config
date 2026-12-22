@@ -25,6 +25,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets,ssh")
     hl.exec_cmd("swaync")
+    hl.exec_cmd("swayosd-server")   -- volume / brightness bar (fnkeys.lua)
     hl.exec_cmd("waybar")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprpaper")
@@ -71,6 +72,9 @@ require("bars")
 
 -- Tabbed windows (Hyprland groups)
 require("tabs")
+
+-- ThinkPad Fn row: volume, mic, brightness (with on-screen bar), display, airplane mode
+require("fnkeys")
 
 -- Fixed named workspaces (number + name), edit the list in workspaces.lua
 require("workspaces")

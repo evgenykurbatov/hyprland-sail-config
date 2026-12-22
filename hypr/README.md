@@ -35,15 +35,21 @@ Hyprland start / reload
              ├─ g. require("tabs")
              │     └─ tabs.lua               group/tab binds, tab bar look
              │
-             ├─ h. require("workspaces")
+             ├─ h. require("fnkeys")
+             │     └─ fnkeys.lua
+             │        ├─ swayosd installed? → unbind upstream F1–F6 / media keys,
+             │        │                       rebind them through swayosd-client
+             │        └─ bind F7 (displays), F8 (airplane.sh), F9 (notifications)
+             │
+             ├─ i. require("workspaces")
              │     └─ workspaces.lua         fixed workspaces: 1 web, 2 tg, 3 obs
              │
-             └─ i. binds Super+W / Shift+W / Ctrl+W
+             └─ j. binds Super+W / Shift+W / Ctrl+W
                       └─ run scripts/workspace.sh when pressed
 
 ★ after the config has loaded, on first start only (not on reload):
-  hyprland.start → dbus env, polkit agent, keyring, swaync, waybar,
-                   hypridle, hyprpaper, nm-applet, blueman, dropbox
+  hyprland.start → dbus env, polkit agent, keyring, swaync, swayosd-server,
+                   waybar, hypridle, hyprpaper, nm-applet, blueman, dropbox
 ```
 
 ## What the order means
@@ -57,7 +63,7 @@ Hyprland start / reload
 
 ## Not part of the Lua chain
 
-- `scripts/workspace.sh`, `scripts/shortcuts.py`: run only when their keys are pressed.
+- `scripts/workspace.sh`, `scripts/shortcuts.py`, `scripts/airplane.sh`: run only when their keys are pressed.
 - `shortcuts.txt`: read by `scripts/shortcuts.py` (Super + ?).
 - `hyprlock.conf`: read by hyprlock itself.
 - `monitors.conf`, `workspaces.conf`: written by nwg-displays in the old hyprlang format; the
