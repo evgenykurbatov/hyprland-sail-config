@@ -1,6 +1,7 @@
 ── Apps
 Super + Q              Terminal (GNOME Console)
 Super + R              App menu (fuzzel)
+Super + D              App grid (rofi)
 Super + E              File manager (Nautilus)
 Super + N              Notification panel
 Super + L              Lock screen

@@ -14,6 +14,7 @@ hyprland-plugin-hyprbars
 # Bar, launcher, notifications
 waybar
 fuzzel
+rofi
 sway-notification-center
 
 # Screenshots, clipboard, hardware keys

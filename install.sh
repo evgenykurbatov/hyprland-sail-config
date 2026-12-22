@@ -25,6 +25,7 @@ link() {  # link <path in repo> <target in ~/.config>
 link hypr    hypr
 link waybar  waybar
 link fuzzel  fuzzel
+link rofi    rofi
 
 # Drop-ins: merged with the user's own fonts.conf / environment.d files
 link fontconfig/60-hyprland-sail.conf            fontconfig/conf.d/60-hyprland-sail.conf

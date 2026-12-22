@@ -1,0 +1,117 @@
+/* ~/.config/rofi/config.rasi: app menu as an icon grid (Super + D).
+ * Super + R is still fuzzel. Changes apply the next time rofi opens.
+ * Reference: man rofi, man rofi-theme. Colors match fuzzel/fuzzel.ini.
+ */
+
+/* Start from an empty theme so rofi's built-in colors don't show through */
+@theme "/dev/null"
+
+configuration {
+    modi:                "drun,window,run";
+    show-icons:          true;
+    font:                "Adwaita Sans 10";
+    display-drun:        "Apps";
+    display-window:      "Windows";
+    display-run:         "Run";
+    /* Only the name is shown; typing a category ("graphics") still finds its apps */
+    drun-display-format: "{name}";
+    drun-match-fields:   "name,generic,categories,keywords,exec";
+    matching:            "fuzzy";
+    sort:                true;
+    hover-select:        true;
+    me-select-entry:     "";
+    me-accept-entry:     "MousePrimary";
+    kb-mode-next:        "Control+Tab";
+    kb-mode-previous:    "Control+ISO_Left_Tab";
+}
+
+* {
+    bg:          #1e1e1eff;
+    fg:          #dddddd;
+    accent:      #33ccff;
+    match:       #00ff99;
+    sel-bg:      #33ccff40;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            1000px;
+    background-color: @bg;
+    border:           2px;
+    border-color:     #33ccffee;
+    border-radius:    10px;
+    padding:          16px;
+}
+
+mainbox {
+    spacing:  12px;
+    children: [ inputbar, mode-switcher, listview ];
+}
+
+inputbar {
+    spacing:  8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder:       "Type to search, Ctrl+Tab for windows / run";
+    placeholder-color: #777777;
+}
+
+mode-switcher {
+    spacing: 8px;
+}
+
+button {
+    padding:       4px 10px;
+    border-radius: 6px;
+    text-color:    #999999;
+}
+
+button selected {
+    background-color: @sel-bg;
+    text-color:       #ffffff;
+}
+
+listview {
+    columns:       5;
+    lines:         4;
+    fixed-height:  true;
+    fixed-columns: true;
+    spacing:       8px;
+    scrollbar:     false;
+}
+
+element {
+    orientation:   vertical;
+    padding:       10px 6px;
+    spacing:       6px;
+    border-radius: 6px;
+    cursor:        pointer;
+}
+
+element selected {
+    background-color: @sel-bg;
+}
+
+element-icon {
+    size:   48px;
+    cursor: inherit;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    cursor:           inherit;
+    highlight:        bold #00ff99;
+}
+
+element-text selected {
+    text-color: #ffffff;
+}

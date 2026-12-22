@@ -47,6 +47,13 @@ hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd(
     os.getenv("HOME") .. "/.config/hypr/scripts/shortcuts.py"
 ), { description = "Show shortcut reminder" })
 
+-- Super + D: rofi app menu as an icon grid (~/.config/rofi/config.rasi); Super + R stays fuzzel.
+-- Without rofi installed it only shows a notification saying so.
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(
+    [[if command -v rofi >/dev/null; then rofi -show drun; ]] ..
+    [[else notify-send 'App grid' 'rofi is not installed: sudo apt install rofi'; fi]]
+), { description = "App grid (rofi)" })
+
 -- Alt+Tab: focus the next window on this workspace
 hl.bind("ALT + Tab", hl.dsp.window.cycle_next(), { description = "Next window" })
 

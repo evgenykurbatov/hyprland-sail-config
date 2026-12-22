@@ -9,6 +9,7 @@ Hyprland desktop config for `sail` (Debian, Hyprland 0.57, Lua config).
 | `hypr/` | `~/.config/hypr` | whole folder |
 | `waybar/` | `~/.config/waybar` | whole folder |
 | `fuzzel/` | `~/.config/fuzzel` | whole folder (app menu, Super + R) |
+| `rofi/` | `~/.config/rofi` | whole folder (app grid, Super + D) |
 | `fontconfig/60-hyprland-sail.conf` | `~/.config/fontconfig/conf.d/60-hyprland-sail.conf` | drop-in, sits next to your own `fonts.conf` |
 | `environment.d/60-hyprland-sail-locale.conf` | `~/.config/environment.d/60-hyprland-sail-locale.conf` | drop-in |
 | `packages.txt` | | Debian packages, including plugins |
@@ -38,5 +39,6 @@ sudo apt install $(grep -v '^#' packages.txt)
 | `hypr/*.lua` | saved files reload on their own, or `hyprctl reload` |
 | `waybar/*` | `pkill -SIGUSR2 waybar` |
 | `fuzzel/*` | nothing, next time the menu opens |
+| `rofi/*` | nothing, next time the grid opens |
 | `fontconfig/*` | `fc-cache -f`, then restart apps |
 | `environment.d/*` | log out and back in |
