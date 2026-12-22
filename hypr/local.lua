@@ -88,6 +88,12 @@ hl.config({
     decoration = { rounding = 1, rounding_power = 1 },
 })
 
+-- No Hyprland logo, mascot or "It's like Hypr, but better" line on the background
+-- (hyprpaper draws that line too: "splash = false" in hyprpaper.conf)
+hl.config({
+    misc = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0 },
+})
+
 -- Window title bars (hyprbars plugin); inactive until the plugin is installed
 require("bars")
 
