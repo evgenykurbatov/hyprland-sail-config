@@ -11,6 +11,7 @@ Super + C              Close window
 Super + V              Toggle floating / tiled
 Super + P              Pseudo-tile
 Super + J              Toggle split direction
+Super + Shift + F      Click focus ↔ focus follows mouse
 Super + B              Show / hide title bars
 Super + Arrows         Move focus
 Alt + Tab              Next window (this workspace)
