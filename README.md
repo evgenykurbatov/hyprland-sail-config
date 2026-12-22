@@ -14,7 +14,7 @@ Hyprland desktop config for `sail` (Debian, Hyprland 0.57, Lua config).
 | `environment.d/60-hyprland-sail-locale.conf` | `~/.config/environment.d/60-hyprland-sail-locale.conf` | drop-in |
 | `packages.txt` | | Debian packages, including plugins |
 
-Inside `hypr/`:
+Inside `hypr/` (load order: [`hypr/README.md`](hypr/README.md)):
 
 - `hyprland.lua`: the upstream example config (monitor, look, default binds)
 - `local.lua`: personal changes: keyboard, locale, autostart, extra binds, gaps
