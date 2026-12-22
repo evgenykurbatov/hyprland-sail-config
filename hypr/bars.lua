@@ -23,7 +23,7 @@ end
 hl.config({
     plugin = {
         hyprbars = {
-            enabled           = true,
+            enabled           = false,   -- off at start; Super + B turns them on
             bar_height        = 22,
             bar_color         = "rgba(1e1e1eee)",
             ["col.text"]      = "rgb(dddddd)",
@@ -54,8 +54,8 @@ hl.plugin.hyprbars.add_button({   -- float / tile
     action   = [[hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })']],
 })
 
--- Super + B: show / hide the title bars
-local barsOn = true
+-- Super + B: show / hide the title bars (hidden at start)
+local barsOn = false
 hl.bind("SUPER + B", function()
     barsOn = not barsOn
     hl.config({ plugin = { hyprbars = { enabled = barsOn } } })
