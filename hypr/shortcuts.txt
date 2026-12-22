@@ -23,7 +23,6 @@ Super + Shift + T      Pull tab out of group
 Super + Tab            Next tab
 Super + Shift + Tab    Previous tab
 Super + Ctrl + T       Lock / unlock tab group
-Middle-click tab       Close that window
 ── Workspaces
 Super + W              Go to / create named workspace
 Super + Shift + W      Move window to named workspace

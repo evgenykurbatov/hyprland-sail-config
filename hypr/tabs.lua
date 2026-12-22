@@ -27,12 +27,12 @@ hl.config({
             height           = 18,
             -- filled tabs
             gradients        = true,
-            gradient_rounding = 6,
+            gradient_rounding = 1,
             indicator_height = 0,
             gaps_in          = 2,
             gaps_out         = 2,
             keep_upper_gap   = false,
-            middle_click_close = true,   -- middle-click a tab to close that window
+            middle_click_close = false,   -- middle-click a tab to close that window
             scrolling        = true,     -- mouse wheel over the tab bar switches tabs
 
             col = {
