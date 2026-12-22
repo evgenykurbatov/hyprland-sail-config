@@ -22,7 +22,7 @@ Hyprland start / reload
              ├─ a. keyboard (us,ru)
              ├─ b. hl.env LANG, QT, Electron, XDG…
              ├─ c. hl.on("hyprland.start", …)         registered now, runs later ★
-             ├─ d. binds: Print, Super+N/L/?, Super+D (rofi), Alt+Tab
+             ├─ d. binds: Print, Super+N/L/?, Super+D (rofi + scripts/rofi-apps.py), Alt+Tab
              ├─ e. gaps / border / rounding override
              │
              ├─ f. require("bars")
@@ -64,6 +64,8 @@ Hyprland start / reload
 ## Not part of the Lua chain
 
 - `scripts/workspace.sh`, `scripts/shortcuts.py`, `scripts/airplane.sh`: run only when their keys are pressed.
+- `scripts/rofi-apps.py`: the app list rofi shows on Super + D; starts the chosen app, floating on
+  Shift + Enter / Shift + click. Usage counts for sorting: `~/.cache/rofi-apps-history.json`.
 - `shortcuts.txt`: read by `scripts/shortcuts.py` (Super + ?).
 - `hyprlock.conf`: read by hyprlock itself.
 - `monitors.conf`, `workspaces.conf`: written by nwg-displays in the old hyprlang format; the

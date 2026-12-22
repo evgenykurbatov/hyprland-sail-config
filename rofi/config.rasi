@@ -1,4 +1,4 @@
-/* ~/.config/rofi/config.rasi: app menu as an icon grid (Super + D).
+/* ~/.config/rofi/config.rasi: app menu as an icon grid (Super + D, list from hypr/scripts/rofi-apps.py).
  * Super + R is still fuzzel. Changes apply the next time rofi opens.
  * Reference: man rofi, man rofi-theme. Colors match fuzzel/fuzzel.ini.
  */
@@ -18,9 +18,18 @@ configuration {
     drun-match-fields:   "name,generic,categories,keywords,exec";
     matching:            "fuzzy";
     sort:                true;
+    /* rank prefix and consecutive matches first ("kee" → KeePassXC, not Deluge) */
+    sorting-method:      "fzf";
     hover-select:        true;
     me-select-entry:     "";
     me-accept-entry:     "MousePrimary";
+    /* Super + D shows the "apps" list from hypr/scripts/rofi-apps.py (script mode), not drun.
+     * Shift + Enter / Shift + click there start the app floating: they are custom key 1,
+     * which the script receives (drun has no hook for this). */
+    display-apps:        "Apps";
+    kb-accept-alt:       "";
+    me-accept-custom:    "";
+    kb-custom-1:         "Shift+Return,Shift+KP_Enter,Shift+MousePrimary";
     kb-mode-next:        "Control+Tab";
     kb-mode-previous:    "Control+ISO_Left_Tab";
 }

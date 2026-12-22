@@ -68,9 +68,11 @@ hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd(
 ), { description = "Show shortcut reminder" })
 
 -- Super + D: rofi app menu as an icon grid (~/.config/rofi/config.rasi); Super + R stays fuzzel.
+-- The app list comes from scripts/rofi-apps.py: Shift + Enter / Shift + click start the app floating.
 -- Without rofi installed it only shows a notification saying so.
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(
-    [[if command -v rofi >/dev/null; then rofi -show drun; ]] ..
+    [[if command -v rofi >/dev/null; then ]] ..
+    [[rofi -modi "apps:$HOME/.config/hypr/scripts/rofi-apps.py,window,run" -show apps; ]] ..
     [[else notify-send 'App grid' 'rofi is not installed: sudo apt install rofi'; fi]]
 ), { description = "App grid (rofi)" })
 
