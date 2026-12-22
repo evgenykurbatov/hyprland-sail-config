@@ -74,6 +74,7 @@ tooltip {
 }
 
 #custom-power {
+    padding: 5px 11px;   /* custom modules are left-aligned; this centers the icon */
     margin-bottom: 6px;
     color: #e0443e;
 }
