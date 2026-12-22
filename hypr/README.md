@@ -41,10 +41,13 @@ Hyprland start / reload
              │        │                       rebind them through swayosd-client
              │        └─ bind F7 (displays), F8 (airplane.sh), F9 (notifications)
              │
-             ├─ i. require("workspaces")
+             ├─ i. require("rules")
+             │     └─ rules.lua              per-app window rules (Loupe floats)
+             │
+             ├─ j. require("workspaces")
              │     └─ workspaces.lua         fixed workspaces: 1 web, 2 tg, 3 obs
              │
-             └─ j. binds Super+W / Shift+W / Ctrl+W
+             └─ k. binds Super+W / Shift+W / Ctrl+W
                       └─ run scripts/workspace.sh when pressed
 
 ★ after the config has loaded, on first start only (not on reload):
@@ -67,6 +70,6 @@ Hyprland start / reload
 - `scripts/rofi-apps.py`: the app list rofi shows on Super + D; starts the chosen app, floating on
   Shift + Enter / Shift + click. Usage counts for sorting: `~/.cache/rofi-apps-history.json`.
 - `shortcuts.txt`: read by `scripts/shortcuts.py` (Super + ?).
-- `hyprlock.conf`: read by hyprlock itself.
+- `hyprlock.conf`, `hyprpaper.conf`: read by hyprlock and hyprpaper themselves.
 - `monitors.conf`, `workspaces.conf`: written by nwg-displays in the old hyprlang format; the
   Lua config ignores them.

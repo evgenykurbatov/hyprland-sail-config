@@ -19,10 +19,12 @@ Inside `hypr/` (load order: [`hypr/README.md`](hypr/README.md)):
 - `hyprland.lua`: the upstream example config (monitor, look, default binds)
 - `local.lua`: personal changes: keyboard, locale, autostart, extra binds, gaps
 - `tabs.lua`: tabbed windows (Hyprland groups) and their keys
+- `rules.lua`: per-app window rules (apps that always float, …)
 - `fnkeys.lua`: ThinkPad Fn row (volume, mic, brightness with swayosd bar, F7–F9)
 - `workspaces.lua`: fixed named workspaces (number + name), always present
 - `bars.lua`: window title bars (hyprbars plugin), skipped if the plugin isn't installed
 - `hyprlock.conf`: lock screen
+- `hyprpaper.conf`: desktop background
 - `shortcuts.txt`: list shown by Super + ? (two columns, via `scripts/shortcuts.py`); update it when binds change. Lines starting with `──` begin a section
 
 ## Install on a new machine

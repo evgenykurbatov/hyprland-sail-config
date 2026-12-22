@@ -97,6 +97,9 @@ require("tabs")
 -- ThinkPad Fn row: volume, mic, brightness (with on-screen bar), display, airplane mode
 require("fnkeys")
 
+-- Per-app window rules (Image Viewer always floating, …)
+require("rules")
+
 -- Fixed named workspaces (number + name), edit the list in workspaces.lua
 require("workspaces")
 
