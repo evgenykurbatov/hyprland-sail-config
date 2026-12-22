@@ -72,6 +72,9 @@ require("bars")
 -- Tabbed windows (Hyprland groups)
 require("tabs")
 
+-- Fixed named workspaces (number + name), edit the list in workspaces.lua
+require("workspaces")
+
 -- Ion3-style named workspaces (hypr/scripts/workspace.sh): type part of a name to jump,
 -- or a new name to create one. Shift+Enter uses the typed text even if something matches.
 local wsScript = os.getenv("HOME") .. "/.config/hypr/scripts/workspace.sh"
