@@ -44,13 +44,16 @@ Hyprland start / reload
              │        │                       rebind them through swayosd-client
              │        └─ bind F7 (displays), F8 (airplane.sh), F9 (notifications)
              │
-             ├─ j. require("rules")
+             ├─ j. require("layouts")
+             │     └─ layouts.lua            us / ru per window (focus events)
+             │
+             ├─ k. require("rules")
              │     └─ rules.lua              per-app window rules (Loupe floats)
              │
-             ├─ k. require("workspaces")
+             ├─ l. require("workspaces")
              │     └─ workspaces.lua         fixed workspaces: 1 web, 2 tg, 3 obs
              │
-             └─ l. binds Super+W / Shift+W / Ctrl+W
+             └─ m. binds Super+W / Shift+W / Ctrl+W
                       └─ run scripts/workspace.sh when pressed
 
 ★ after the config has loaded, on first start only (not on reload):

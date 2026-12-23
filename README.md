@@ -21,6 +21,7 @@ Inside `hypr/` (load order: [`hypr/README.md`](hypr/README.md)):
 - `local.lua`: personal changes: keyboard, locale, autostart, extra binds, gaps
 - `tabs.lua`: tabbed windows (Hyprland groups) and their keys
 - `half.lua`: Super + H, keep a window or tab group in the left half of the workspace
+- `layouts.lua`: keyboard layout (us / ru) remembered per window; new windows start in us
 - `rules.lua`: per-app window rules (apps that always float, …)
 - `fnkeys.lua`: ThinkPad Fn row (volume, mic, brightness with swayosd bar, F7–F9)
 - `workspaces.lua`: fixed named workspaces (number + name), always present

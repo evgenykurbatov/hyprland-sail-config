@@ -112,6 +112,9 @@ require("half")
 -- ThinkPad Fn row: volume, mic, brightness (with on-screen bar), display, airplane mode
 require("fnkeys")
 
+-- Keyboard layout (us / ru) remembered per window
+require("layouts")
+
 -- Per-app window rules (Image Viewer always floating, …)
 require("rules")
 
