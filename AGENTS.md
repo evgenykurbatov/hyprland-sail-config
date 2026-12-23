@@ -13,10 +13,15 @@ Whenever you add, change, or remove a key binding, a mouse binding, or a gesture
 same change. That file is the list the user sees with **Super + ?**, so it must always match the
 config. A binding that isn't listed there doesn't count as done.
 
+Exception: the user removed these on purpose, so don't add them back:
+
+- keys whose function is printed on the keyboard (F1–F9, `Fn + Esc`, media keys)
+- the terminal's own shortcuts (new tab, copy / paste, zoom)
+
 Format:
 
 - `── <Section>` starts a section. Current sections, in order: Apps, Windows, Tabs, Workspaces,
-  System, Terminal (kgx). Put a shortcut in the section it belongs to; add a new section only if
+  System. Put a shortcut in the section it belongs to; add a new section only if
   none fits. Don't draw the rule (`───`) yourself: `scripts/shortcuts.py` draws it.
 - Each entry is the keys, padded with spaces so the description starts at **column 24** (keys
   column 23 characters wide), then a short description:
