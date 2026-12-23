@@ -73,6 +73,13 @@ hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd(
     os.getenv("HOME") .. "/.config/hypr/scripts/shortcuts.py"
 ), { description = "Show shortcut reminder" })
 
+-- "Start floating" for both app menus (Shift + Enter)
+require("floatnext")
+
+-- Super + R: fuzzel app menu; replaces the plain fuzzel bind from hyprland.lua
+hl.unbind(mainMod .. " + R")
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(scripts .. "fuzzel-apps.sh"), { description = "App menu (fuzzel)" })
+
 -- Super + D: rofi app menu as an icon grid (~/.config/rofi/config.rasi); Super + R stays fuzzel.
 -- The app list comes from scripts/rofi-apps.py: Shift + Enter / Shift + click start the app floating.
 -- Without rofi installed it only shows a notification saying so.

@@ -79,6 +79,8 @@ Hyprland start / reload
   `show` is Super + Shift + N. History: `~/.local/state/hyprland-sail/notifications.jsonl`.
 - `scripts/clipboard.sh`: `watch` runs from login and feeds cliphist, `menu` is Super + Shift + V,
   `bar` is the Waybar clipboard icon.
+- `floatnext.lua` (required just before the Super+R/D binds): `float_next()`, called through
+  `hyprctl eval` by `scripts/fuzzel-apps.sh` (Super + R) and `scripts/rofi-apps.py`.
 - `shortcuts.txt`: read by `scripts/shortcuts.py` (Super + ?).
 - `hyprlock.conf`, `hyprpaper.conf`: read by hyprlock and hyprpaper themselves.
 - `monitors.conf`, `workspaces.conf`: written by nwg-displays in the old hyprlang format; the

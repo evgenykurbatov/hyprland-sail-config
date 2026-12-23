@@ -2,7 +2,8 @@
 Super + Q              Terminal (kgx)
 Super + R              App menu (fuzzel)
 Super + D              App grid (rofi)
-Shift + Enter / click  In rofi: start app floating
+Shift + Enter          In both menus: start app floating
+Shift + click          In rofi: start app floating
 Super + E              File manager (Nautilus)
 Super + N              Notification panel
 Super + Shift + N      Older notifications (Enter copies)

@@ -10,8 +10,8 @@ ROFI_RETV says how it was chosen (1 = Enter, 10 = kb-custom-1) and ROFI_INFO car
 .desktop file path. Apps are sorted by how often they were started here
 (~/.cache/rofi-apps-history.json), then by name.
 
-Hyprland floats the window of the process it starts: an app that is already running and only
-opens another window of that process (GNOME Console, Nautilus, …) stays tiled.
+Floating is done by float_next() in hypr/floatnext.lua, which also covers apps that are already
+running and open the new window from the old process (GNOME Console, Nautilus, …).
 """
 import configparser
 import json
@@ -131,9 +131,10 @@ def launch(path, floating):
     e = read_entry(path)
     if not e or "Exec" not in e:
         return
-    rules = ", { float = true, center = true }" if floating else ""
+    if floating:
+        subprocess.run(["hyprctl", "eval", "float_next()"], stdout=subprocess.DEVNULL, check=False)
     lua_cmd = json.dumps(command(path, e))   # a JSON string is a valid Lua string literal here
-    subprocess.run(["hyprctl", "dispatch", f"hl.dsp.exec_cmd({lua_cmd}{rules})"],
+    subprocess.run(["hyprctl", "dispatch", f"hl.dsp.exec_cmd({lua_cmd})"],
                    stdout=subprocess.DEVNULL, check=False)
     hist = load_history()
     hist[path] = hist.get(path, 0) + 1
