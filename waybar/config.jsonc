@@ -19,6 +19,8 @@
         "battery",
         "clock",
         "tray",
+        "custom/clipboard",
+        "custom/notifications",
         "custom/power"
     ],
 
@@ -77,6 +79,31 @@
     "tray": {
         "icon-size": 18,
         "spacing": 8
+    },
+    "custom/clipboard": {
+        // Hover: newest items; click: full history (same as Super + Shift + V)
+        "exec": "~/.config/hypr/scripts/clipboard.sh bar",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,   // sent by clipboard.sh after each copy
+        "format": "<span font='Font Awesome 6 Free Solid 11'>\uf328</span>",
+        "on-click": "~/.config/hypr/scripts/clipboard.sh menu"
+    },
+    "custom/notifications": {
+        // Bell: blue when the panel holds notifications, crossed out in Do Not Disturb
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "restart-interval": 5,
+        "format": "<span font='Font Awesome 6 Free Solid 11'>{icon}</span>",
+        "format-icons": {
+            "default": "\uf0f3",
+            "dnd-none": "\uf1f6",
+            "dnd-notification": "\uf1f6",
+            "dnd-inhibited-none": "\uf1f6",
+            "dnd-inhibited-notification": "\uf1f6"
+        },
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "~/.config/hypr/scripts/notifications.py show"
     },
     "custom/power": {
         // Font named explicitly: otherwise this code is taken from another font, where it is blank

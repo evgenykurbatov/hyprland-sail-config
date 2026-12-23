@@ -1,10 +1,13 @@
 ── Apps
-Super + Q              Terminal (GNOME Console)
+Super + Q              Terminal (kgx)
 Super + R              App menu (fuzzel)
 Super + D              App grid (rofi)
 Shift + Enter / click  In rofi: start app floating
 Super + E              File manager (Nautilus)
 Super + N              Notification panel
+Super + Shift + N      Older notifications (Enter copies)
+Super + Shift + V      Clipboard history
+Alt + Delete           In clipboard history: remove item
 Super + L              Lock screen
 Super + ?              This shortcut list
 ── Windows
@@ -12,6 +15,7 @@ Super + C              Close window
 Super + V              Toggle floating / tiled
 Super + P              Pseudo-tile
 Super + J              Toggle split direction
+Super + H              Half-screen / normal layout
 Super + Shift + F      Click focus ↔ focus follows mouse
 Super + B              Show / hide title bars
 Super + Arrows         Move focus
@@ -40,15 +44,7 @@ Super + Shift + S      Move window to scratchpad
 Print                  Screenshot area → clipboard
 Shift + Print          Full screenshot → ~/Pictures/Screenshots
 Super + Space          Switch layout US ↔ RU
-F1 / F2 / F3           Mute / volume down / up
-F4                     Microphone on / off
-F5 / F6                Brightness down / up
-F7                     Display settings
-F8                     Airplane mode on / off
-F9                     Notification panel
-Fn + Esc               Fn Lock (F-keys without Fn)
+Click clipboard icon   Clipboard history
+Click bell icon        Notification panel
+Right-click bell icon  Older notifications
 Click power icon       Log out / suspend / power off
-── Terminal (kgx)
-Ctrl + Shift + T       New tab
-Ctrl + Shift + C / V   Copy / Paste
-Ctrl + + / - / 0       Zoom in / out / reset

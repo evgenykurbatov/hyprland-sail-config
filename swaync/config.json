@@ -1,0 +1,13 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "cssPriority": "user",
+  "timeout": 10,
+  "timeout-low": 5,
+  "timeout-critical": 0,
+  "scripts": {
+    "history": {
+      "exec": "sh -c 'exec \"$HOME/.config/hypr/scripts/notifications.py\" log'",
+      "summary": ".*"
+    }
+  }
+}

@@ -10,6 +10,7 @@ Hyprland desktop config for `sail` (Debian, Hyprland 0.57, Lua config).
 | `waybar/` | `~/.config/waybar` | whole folder |
 | `fuzzel/` | `~/.config/fuzzel` | whole folder (app menu, Super + R) |
 | `rofi/` | `~/.config/rofi` | whole folder (app grid, Super + D) |
+| `swaync/` | `~/.config/swaync` | whole folder (notifications) |
 | `fontconfig/60-hyprland-sail.conf` | `~/.config/fontconfig/conf.d/60-hyprland-sail.conf` | drop-in, sits next to your own `fonts.conf` |
 | `environment.d/60-hyprland-sail-locale.conf` | `~/.config/environment.d/60-hyprland-sail-locale.conf` | drop-in |
 | `packages.txt` | | Debian packages, including plugins |
@@ -19,6 +20,7 @@ Inside `hypr/` (load order: [`hypr/README.md`](hypr/README.md)):
 - `hyprland.lua`: the upstream example config (monitor, look, default binds)
 - `local.lua`: personal changes: keyboard, locale, autostart, extra binds, gaps
 - `tabs.lua`: tabbed windows (Hyprland groups) and their keys
+- `half.lua`: Super + H, keep a window or tab group in the left half of the workspace
 - `rules.lua`: per-app window rules (apps that always float, …)
 - `fnkeys.lua`: ThinkPad Fn row (volume, mic, brightness with swayosd bar, F7–F9)
 - `workspaces.lua`: fixed named workspaces (number + name), always present
@@ -44,5 +46,6 @@ sudo apt install $(grep -v '^#' packages.txt)
 | `waybar/*` | `pkill -SIGUSR2 waybar` |
 | `fuzzel/*` | nothing, next time the menu opens |
 | `rofi/*` | nothing, next time the grid opens |
+| `swaync/*` | `swaync-client -R` |
 | `fontconfig/*` | `fc-cache -f`, then restart apps |
 | `environment.d/*` | log out and back in |

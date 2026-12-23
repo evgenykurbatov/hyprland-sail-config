@@ -44,6 +44,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets,ssh")
     hl.exec_cmd("swaync")
+    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clipboard.sh watch")   -- clipboard history
     hl.exec_cmd("swayosd-server")   -- volume / brightness bar (fnkeys.lua)
     hl.exec_cmd("waybar")
     hl.exec_cmd("hypridle")
@@ -60,6 +61,11 @@ hl.bind("Print",           hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
 hl.bind("SHIFT + Print",   hl.dsp.exec_cmd([[grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png]]))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+
+-- History: older notifications (also dismissed ones) and everything copied
+local scripts = os.getenv("HOME") .. "/.config/hypr/scripts/"
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(scripts .. "notifications.py show"), { description = "Notification history" })
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(scripts .. "clipboard.sh menu"),     { description = "Clipboard history" })
 
 -- Shortcut reminder popup: Super + ? (Shift + /), two columns.
 -- Edit ~/.config/hypr/shortcuts.txt to change the list ("── Name" lines start sections).
@@ -84,8 +90,8 @@ hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }), { descr
 
 -- Thin gaps, borders and corners: 1 px at screen edges, 1 px gaps_in (added on each side, so 2 px between windows)
 hl.config({
-    general    = { gaps_out = 1, gaps_in = 1, border_size = 2 },
-    decoration = { rounding = 1, rounding_power = 1 },
+    general    = { gaps_out = 0, gaps_in = 0, border_size = 2 },
+    decoration = { rounding = 0, rounding_power = 1 },
 })
 
 -- No Hyprland logo, mascot or "It's like Hypr, but better" line on the background
@@ -99,6 +105,9 @@ require("bars")
 
 -- Tabbed windows (Hyprland groups)
 require("tabs")
+
+-- Half-screen workspaces: Super + H
+require("half")
 
 -- ThinkPad Fn row: volume, mic, brightness (with on-screen bar), display, airplane mode
 require("fnkeys")

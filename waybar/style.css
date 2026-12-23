@@ -54,6 +54,8 @@ tooltip {
 #battery,
 #clock,
 #tray,
+#custom-clipboard,
+#custom-notifications,
 #custom-power {
     padding: 5px 0;
     margin: 0 4px;
@@ -73,12 +75,24 @@ tooltip {
     background-color: rgba(255, 255, 255, 0.08);
 }
 
+#custom-clipboard {
+    padding: 5px 13px;   /* centers the icon, like #custom-power */
+}
+
+#custom-notifications {
+    padding: 5px 12px;   /* centers the icon, like #custom-power */
+    color: #777777;
+}
+#custom-notifications.notification { color: #33ccff; }
+
 #custom-power {
     padding: 5px 11px;   /* custom modules are left-aligned; this centers the icon */
     margin-bottom: 6px;
     color: #e0443e;
 }
 
+#custom-clipboard:hover,
+#custom-notifications:hover,
 #custom-power:hover,
 #pulseaudio:hover,
 #language:hover {

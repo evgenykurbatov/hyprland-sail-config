@@ -22,7 +22,7 @@ Hyprland start / reload
              ├─ a. keyboard (us,ru)
              ├─ b. hl.env LANG, QT, Electron, XDG…
              ├─ c. hl.on("hyprland.start", …)         registered now, runs later ★
-             ├─ d. binds: Print, Super+N/L/?, Super+D (rofi + scripts/rofi-apps.py), Alt+Tab
+             ├─ d. binds: Print, Super+N/L/?, Super+Shift+N/V (history), Super+D (rofi + scripts/rofi-apps.py), Alt+Tab
              ├─ e. gaps / border / rounding override
              │
              ├─ f. require("bars")
@@ -35,23 +35,26 @@ Hyprland start / reload
              ├─ g. require("tabs")
              │     └─ tabs.lua               group/tab binds, tab bar look
              │
-             ├─ h. require("fnkeys")
+             ├─ h. require("half")
+             │     └─ half.lua               master layout settings, bind Super+H
+             │
+             ├─ i. require("fnkeys")
              │     └─ fnkeys.lua
              │        ├─ swayosd installed? → unbind upstream F1–F6 / media keys,
              │        │                       rebind them through swayosd-client
              │        └─ bind F7 (displays), F8 (airplane.sh), F9 (notifications)
              │
-             ├─ i. require("rules")
+             ├─ j. require("rules")
              │     └─ rules.lua              per-app window rules (Loupe floats)
              │
-             ├─ j. require("workspaces")
+             ├─ k. require("workspaces")
              │     └─ workspaces.lua         fixed workspaces: 1 web, 2 tg, 3 obs
              │
-             └─ k. binds Super+W / Shift+W / Ctrl+W
+             └─ l. binds Super+W / Shift+W / Ctrl+W
                       └─ run scripts/workspace.sh when pressed
 
 ★ after the config has loaded, on first start only (not on reload):
-  hyprland.start → dbus env, polkit agent, keyring, swaync, swayosd-server,
+  hyprland.start → dbus env, polkit agent, keyring, swaync, clipboard.sh, swayosd-server,
                    waybar, hypridle, hyprpaper, nm-applet, blueman, dropbox
 ```
 
@@ -69,6 +72,10 @@ Hyprland start / reload
 - `scripts/workspace.sh`, `scripts/shortcuts.py`, `scripts/airplane.sh`: run only when their keys are pressed.
 - `scripts/rofi-apps.py`: the app list rofi shows on Super + D; starts the chosen app, floating on
   Shift + Enter / Shift + click. Usage counts for sorting: `~/.cache/rofi-apps-history.json`.
+- `scripts/notifications.py`: `log` is run by swaync for every notification (`swaync/config.json`),
+  `show` is Super + Shift + N. History: `~/.local/state/hyprland-sail/notifications.jsonl`.
+- `scripts/clipboard.sh`: `watch` runs from login and feeds cliphist, `menu` is Super + Shift + V,
+  `bar` is the Waybar clipboard icon.
 - `shortcuts.txt`: read by `scripts/shortcuts.py` (Super + ?).
 - `hyprlock.conf`, `hyprpaper.conf`: read by hyprlock and hyprpaper themselves.
 - `monitors.conf`, `workspaces.conf`: written by nwg-displays in the old hyprlang format; the
