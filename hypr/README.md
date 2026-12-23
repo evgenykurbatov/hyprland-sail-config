@@ -22,39 +22,34 @@ Hyprland start / reload
              ├─ a. keyboard (us,ru)
              ├─ b. hl.env LANG, QT, Electron, XDG…
              ├─ c. hl.on("hyprland.start", …)         registered now, runs later ★
-             ├─ d. binds: Print, Super+N/L/?, Super+Shift+N/V (history), Super+D (rofi + scripts/rofi-apps.py), Alt+Tab
-             ├─ e. gaps / border / rounding override
+             ├─ d. gaps / border / rounding override
              │
-             ├─ f. require("bars")
-             │     └─ bars.lua
-             │        ├─ plugin missing? → bind Super+B to a notice, return
-             │        ├─ hl.plugin.load(libhyprbars.so)
-             │        ├─ hyprbars settings (enabled = false), buttons
-             │        └─ bind Super+B (toggle)
+             ├─ e. require("bars")
+             │     └─ bars.lua               hyprbars plugin and settings; returns toggle()
+             │                               (only a notice if the plugin is missing)
+             ├─ f. require("tabs")
+             │     └─ tabs.lua               group settings, tab bar look
              │
-             ├─ g. require("tabs")
-             │     └─ tabs.lua               group/tab binds, tab bar look
+             ├─ g. require("half")
+             │     └─ half.lua               master layout settings; returns toggle()
              │
-             ├─ h. require("half")
-             │     └─ half.lua               master layout settings, bind Super+H
-             │
-             ├─ i. require("fnkeys")
-             │     └─ fnkeys.lua
-             │        ├─ swayosd installed? → unbind upstream F1–F6 / media keys,
-             │        │                       rebind them through swayosd-client
-             │        └─ bind F7 (displays), F8 (airplane.sh), F9 (notifications)
-             │
-             ├─ j. require("layouts")
+             ├─ h. require("layouts")
              │     └─ layouts.lua            us / ru per window (focus events)
              │
-             ├─ k. require("rules")
+             ├─ i. require("rules")
              │     └─ rules.lua              per-app window rules (Loupe floats)
              │
-             ├─ l. require("workspaces")
+             ├─ j. require("workspaces")
              │     └─ workspaces.lua         fixed workspaces: 1 web, 2 tg, 3 obs
              │
-             └─ m. binds Super+W / Shift+W / Ctrl+W
-                      └─ run scripts/workspace.sh when pressed
+             ├─ k. require("floatnext")
+             │     └─ floatnext.lua          float_next() for Shift+Enter in the app menus
+             │
+             └─ l. require("keybindings")    ── last: uses bars.toggle and half.toggle
+                   └─ keybindings.lua        all personal binds: apps, windows, tabs,
+                                             workspaces, screenshots, Fn row (replaces upstream
+                                             F1–F6 if swayosd is installed);
+                                             example of chained ones, commented out
 
 ★ after the config has loaded, on first start only (not on reload):
   hyprland.start → dbus env, polkit agent, keyring, swaync, clipboard.sh, swayosd-server,
@@ -64,7 +59,7 @@ Hyprland start / reload
 ## What the order means
 
 - **Later wins.** `local.lua` runs after everything in `hyprland.lua`, so its settings override
-  the upstream ones (the gaps in step e beat step 5). Inside `local.lua`, a setting made
+  the upstream ones (the gaps in step d beat step 5). Inside `local.lua`, a setting made
   later replaces anything set earlier.
 - **A key bound twice fires both bindings.** `hyprctl binds` shows them; give every key one owner.
 - **`require` loads a file once per run.** A reload re-reads the whole chain from the top.
@@ -72,16 +67,16 @@ Hyprland start / reload
 
 ## Not part of the Lua chain
 
-- `scripts/workspace.sh`, `scripts/shortcuts.py`, `scripts/airplane.sh`: run only when their keys are pressed.
+- `scripts/workspace.sh`, `scripts/keybindings.py`, `scripts/airplane.sh`: run only when their keys are pressed.
 - `scripts/rofi-apps.py`: the app list rofi shows on Super + D; starts the chosen app, floating on
   Shift + Enter / Shift + click. Usage counts for sorting: `~/.cache/rofi-apps-history.json`.
 - `scripts/notifications.py`: `log` is run by swaync for every notification (`swaync/config.json`),
   `show` is Super + Shift + N. History: `~/.local/state/hyprland-sail/notifications.jsonl`.
 - `scripts/clipboard.sh`: `watch` runs from login and feeds cliphist, `menu` is Super + Shift + V,
   `bar` is the Waybar clipboard icon.
-- `floatnext.lua` (required just before the Super+R/D binds): `float_next()`, called through
+- `float_next()` in `floatnext.lua` is called through
   `hyprctl eval` by `scripts/fuzzel-apps.sh` (Super + R) and `scripts/rofi-apps.py`.
-- `shortcuts.txt`: read by `scripts/shortcuts.py` (Super + ?).
+- `keybindings.txt`: read by `scripts/keybindings.py` (Super + ?).
 - `hyprlock.conf`, `hyprpaper.conf`: read by hyprlock and hyprpaper themselves.
 - `monitors.conf`, `workspaces.conf`: written by nwg-displays in the old hyprlang format; the
   Lua config ignores them.

@@ -18,18 +18,18 @@ Hyprland desktop config for `sail` (Debian, Hyprland 0.57, Lua config).
 Inside `hypr/` (load order: [`hypr/README.md`](hypr/README.md)):
 
 - `hyprland.lua`: the upstream example config (monitor, look, default binds)
-- `local.lua`: personal changes: keyboard, locale, autostart, extra binds, gaps
-- `tabs.lua`: tabbed windows (Hyprland groups) and their keys
+- `local.lua`: personal changes: keyboard, locale, autostart, gaps
+- `tabs.lua`: tabbed windows (Hyprland groups)
 - `half.lua`: Super + H, keep a window or tab group in the left half of the workspace
 - `layouts.lua`: keyboard layout (us / ru) remembered per window; new windows start in us
 - `floatnext.lua`: Shift + Enter in the app menus (Super + R, Super + D) starts the app floating
 - `rules.lua`: per-app window rules (apps that always float, …)
-- `fnkeys.lua`: ThinkPad Fn row (volume, mic, brightness with swayosd bar, F7–F9)
+- `keybindings.lua`: all personal keybindings, including the ThinkPad Fn row (F7–F9, swayosd bar); has a commented-out example of chained ones (Super + X, W, F)
 - `workspaces.lua`: fixed named workspaces (number + name), always present
 - `bars.lua`: window title bars (hyprbars plugin), skipped if the plugin isn't installed
 - `hyprlock.conf`: lock screen
 - `hyprpaper.conf`: desktop background
-- `shortcuts.txt`: list shown by Super + ? (two columns, via `scripts/shortcuts.py`); update it when binds change. Lines starting with `──` begin a section
+- `keybindings.txt`: list shown by Super + ? (two columns, via `scripts/keybindings.py`); update it when binds change. Lines starting with `──` begin a section
 
 ## Install on a new machine
 

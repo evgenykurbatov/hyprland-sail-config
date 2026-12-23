@@ -10,7 +10,7 @@ Super + Shift + N      Older notifications (Enter copies)
 Super + Shift + V      Clipboard history
 Alt + Delete           In clipboard history: remove item
 Super + L              Lock screen
-Super + ?              This shortcut list
+Super + ?              This keybinding list
 ── Windows
 Super + C              Close window
 Super + V              Toggle floating / tiled

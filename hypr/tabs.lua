@@ -1,8 +1,7 @@
 -- ~/.config/hypr/tabs.lua: tabbed windows (Hyprland "groups"), loaded from local.lua.
 -- A group is one tile in the layout holding several windows; one is shown at a time,
 -- with a tab bar on top. New windows opened from a focused group join it as new tabs.
-
-local mainMod = "SUPER"
+-- The keys are in keybindings.lua.
 
 hl.config({
     group = {
@@ -46,23 +45,3 @@ hl.config({
         },
     },
 })
-
--- Super + T: turn the focused window into a tab group (or dissolve its group)
-hl.bind(mainMod .. " + T", hl.dsp.group.toggle(), { description = "Make / dissolve tab group" })
-
--- Super + Ctrl + Arrow: add the focused window as a tab to the neighbour in that direction
--- (creates the group if the neighbour isn't in one yet)
-for _, dir in ipairs({ "left", "right", "up", "down" }) do
-    hl.bind(mainMod .. " + CTRL + " .. dir, hl.dsp.window.move({ into_or_create_group = dir }),
-        { description = "Tab onto window " .. dir })
-end
-
--- Super + Shift + T: take the focused tab out of its group into its own tile
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ out_of_group = true }), { description = "Pull tab out of group" })
-
--- Super + Tab / Super + Shift + Tab: next / previous tab
-hl.bind(mainMod .. " + Tab",         hl.dsp.group.next(), { description = "Next tab" })
-hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.prev(), { description = "Previous tab" })
-
--- Super + Ctrl + T: lock the group (no windows join or leave it until unlocked)
-hl.bind(mainMod .. " + CTRL + T", hl.dsp.group.lock_active({ action = "toggle" }), { description = "Lock / unlock tab group" })

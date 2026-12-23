@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Show ~/.config/hypr/shortcuts.txt in fuzzel as two columns (Super + ?).
+"""Show ~/.config/hypr/keybindings.txt in fuzzel as two columns (Super + ?).
 
 Lines starting with "──" are section headers. The list is split between two
 sections so both columns come out about the same height; headers are drawn
@@ -10,7 +10,7 @@ import subprocess
 
 GAP = "    "
 HERE = os.path.dirname(os.path.realpath(__file__))
-SRC = os.path.join(HERE, "..", "shortcuts.txt")
+SRC = os.path.join(HERE, "..", "keybindings.txt")
 
 with open(SRC, encoding="utf-8") as f:
     lines = [l.rstrip("\n") for l in f if l.strip()]
@@ -53,7 +53,7 @@ for i in range(max(len(left), len(right))):
     rows.append((a.ljust(wl) + GAP + b).rstrip())
 
 subprocess.run(
-    ["fuzzel", "--dmenu", "--prompt=Shortcuts: ", "--font=monospace:size=10",
+    ["fuzzel", "--dmenu", "--prompt=Keybindings: ", "--font=monospace:size=10",
      f"--width={wl + len(GAP) + wr + 2}", f"--lines={len(rows)}"],
     input="\n".join(rows) + "\n", text=True, stdout=subprocess.DEVNULL,
 )

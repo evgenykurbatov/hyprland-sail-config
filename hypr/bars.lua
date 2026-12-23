@@ -6,18 +6,19 @@ local pluginPath = "/usr/lib/x86_64-linux-gnu/hyprland/plugins/libhyprbars.so"
 
 local f = io.open(pluginPath, "r")
 if not f then
-    -- Plugin missing: keep Super + B, but say why nothing happens
-    hl.bind("SUPER + B", hl.dsp.exec_cmd(
-        "notify-send 'Title bars' 'hyprbars is not installed: sudo apt install hyprland-plugin-hyprbars'"
-    ), { description = "Toggle title bars (plugin missing)" })
-    return
+    -- Plugin missing: Super + B says why nothing happens
+    return { toggle = function()
+        hl.exec_cmd("notify-send 'Title bars' 'hyprbars is not installed: sudo apt install hyprland-plugin-hyprbars'")
+    end }
 end
 f:close()
 
 local ok, err = pcall(hl.plugin.load, pluginPath)
 if not ok or not hl.plugin.hyprbars then
     hl.notification.create({ text = "hyprbars failed to load: " .. tostring(err), timeout = 8000 })
-    return
+    return { toggle = function()
+        hl.exec_cmd("notify-send 'Title bars' 'hyprbars failed to load'")
+    end }
 end
 
 hl.config({
@@ -56,7 +57,9 @@ hl.plugin.hyprbars.add_button({   -- float / tile
 
 -- Super + B: show / hide the title bars (hidden at start)
 local barsOn = false
-hl.bind("SUPER + B", function()
+local function toggle()
     barsOn = not barsOn
     hl.config({ plugin = { hyprbars = { enabled = barsOn } } })
-end, { description = "Toggle title bars" })
+end
+
+return { toggle = toggle }   -- bound in keybindings.lua

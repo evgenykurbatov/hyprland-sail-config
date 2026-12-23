@@ -13,7 +13,7 @@ hl.config({
     },
 })
 
-hl.bind("SUPER + H", function()
+local function toggle()
     local ws = hl.get_active_workspace()
     if not ws then return end
     local half = ws.tiled_layout ~= "master"
@@ -24,4 +24,6 @@ hl.bind("SUPER + H", function()
     local msg = half and "Half-screen layout" or "Normal layout"
     hl.exec_cmd("swayosd-client --custom-message '" .. msg .. "' --custom-icon view-dual-symbolic"
         .. " || notify-send '" .. msg .. "'")
-end, { description = "Half-screen / normal layout" })
+end
+
+return { toggle = toggle }   -- bound in keybindings.lua

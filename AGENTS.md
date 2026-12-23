@@ -6,23 +6,23 @@ This repo is the live Hyprland desktop config for the machine `sail` (Debian, Hy
 **Lua config**). Its folders are symlinked into `~/.config` by `install.sh`, so every edit here
 takes effect on the running desktop.
 
-## Rule: every shortcut goes into `hypr/shortcuts.txt`
+## Rule: every keybinding goes into `hypr/keybindings.txt`
 
 Whenever you add, change, or remove a key binding, a mouse binding, or a gesture, in any file
-(`hypr/*.lua`, Waybar click actions, fuzzel keys, and so on), update `hypr/shortcuts.txt` in the
+(`hypr/*.lua`, Waybar click actions, fuzzel keys, and so on), update `hypr/keybindings.txt` in the
 same change. That file is the list the user sees with **Super + ?**, so it must always match the
 config. A binding that isn't listed there doesn't count as done.
 
 Exception: the user removed these on purpose, so don't add them back:
 
 - keys whose function is printed on the keyboard (F1–F9, `Fn + Esc`, media keys)
-- the terminal's own shortcuts (new tab, copy / paste, zoom)
+- the terminal's own keybindings (new tab, copy / paste, zoom)
 
 Format:
 
 - `── <Section>` starts a section. Current sections, in order: Apps, Windows, Tabs, Workspaces,
-  System. Put a shortcut in the section it belongs to; add a new section only if
-  none fits. Don't draw the rule (`───`) yourself: `scripts/shortcuts.py` draws it.
+  System. Put a keybinding in the section it belongs to; add a new section only if
+  none fits. Don't draw the rule (`───`) yourself: `scripts/keybindings.py` draws it.
 - Each entry is the keys, padded with spaces so the description starts at **column 24** (keys
   column 23 characters wide), then a short description:
   ```
@@ -35,20 +35,24 @@ Format:
 Check it after editing:
 
 ```sh
-~/.config/hypr/scripts/shortcuts.py   # opens the popup; Esc closes it
+~/.config/hypr/scripts/keybindings.py   # opens the popup; Esc closes it
 ```
 
-`shortcuts.py` splits the sections into two columns by itself, so you don't need to balance them.
+`keybindings.py` splits the sections into two columns by itself, so you don't need to balance them.
 
 ## Where things go
 
 | What | Where |
 |---|---|
-| Personal Hyprland settings, autostart, binds | `hypr/local.lua`, or a new `hypr/<topic>.lua` loaded with `require("<topic>")` from `local.lua` (see `tabs.lua`, `bars.lua`) |
+| Keybindings | `hypr/keybindings.lua`, all of them; a function that belongs to a topic is returned by that topic's file (`require("half").toggle`) |
+| Personal Hyprland settings, autostart | `hypr/local.lua`, or a new `hypr/<topic>.lua` loaded with `require("<topic>")` from `local.lua` (see `tabs.lua`, `bars.lua`) |
 | Helper scripts | `hypr/scripts/`, executable, called by absolute path via `os.getenv("HOME") .. "/.config/hypr/scripts/..."` |
 | Config for another app that belongs to this desktop | a new top-level folder, plus a `link` line in `install.sh` and a row in `README.md` |
 | Settings for a tool the user also configures (fontconfig, environment.d, …) | a numbered drop-in (`60-hyprland-sail*.conf`) in that tool's `.d` folder, never the user's main file |
 | Debian packages, including Hyprland plugins | `packages.txt` |
+
+In Lua files, comment out blocks of code with a block comment (`--[[` … `--]]`), not with `--` on
+every line. Explanations stay as normal `--` comments.
 
 Leave `hypr/hyprland.lua` alone (it's the upstream example config); put overrides in `local.lua`,
 which loads after it.

@@ -5,7 +5,7 @@
 -- Keyboard: US + RU, switch with Super+Space.
 -- Click to focus by default (follow_mouse = 2: hovering a window only lets you scroll it),
 -- and the pointer stays put when the keyboard moves focus (no_warps).
--- Super + Shift + F switches to focus-follows-mouse (pointer jumps to the focused window) and back.
+-- Super + Shift + F (keybindings.lua) switches to focus-follows-mouse and back.
 -- Touchpad scrolls "naturally" (content moves with the fingers); TrackPoint and mice don't.
 hl.config({
     input = {
@@ -16,18 +16,6 @@ hl.config({
     },
     cursor = { no_warps = true },
 })
-
-local focusFollowsMouse = false
-hl.bind("SUPER + SHIFT + F", function()
-    focusFollowsMouse = not focusFollowsMouse
-    hl.config({
-        input  = { follow_mouse = focusFollowsMouse and 1 or 2 },
-        cursor = { no_warps = not focusFollowsMouse },
-    })
-    local msg = focusFollowsMouse and "Focus follows mouse" or "Click to focus"
-    hl.exec_cmd("swayosd-client --custom-message '" .. msg .. "' --custom-icon input-mouse-symbolic"
-        .. " || notify-send '" .. msg .. "'")
-end, { description = "Toggle focus follows mouse" })
 
 -- UTF-8 locale for apps started from Hyprland (system default LANG=C breaks Cyrillic)
 hl.env("LANG", "en_US.UTF-8")
@@ -45,7 +33,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets,ssh")
     hl.exec_cmd("swaync")
     hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clipboard.sh watch")   -- clipboard history
-    hl.exec_cmd("swayosd-server")   -- volume / brightness bar (fnkeys.lua)
+    hl.exec_cmd("swayosd-server")   -- volume / brightness bar (Fn row in keybindings.lua)
     hl.exec_cmd("waybar")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprpaper")
@@ -53,47 +41,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd(os.getenv("HOME") .. "/.dropbox-dist/dropboxd")
 end)
-
-local mainMod = "SUPER"
-
--- Screenshots (grim + slurp), notification panel, lock
-hl.bind("Print",           hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
-hl.bind("SHIFT + Print",   hl.dsp.exec_cmd([[grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png]]))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-
--- History: older notifications (also dismissed ones) and everything copied
-local scripts = os.getenv("HOME") .. "/.config/hypr/scripts/"
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(scripts .. "notifications.py show"), { description = "Notification history" })
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(scripts .. "clipboard.sh menu"),     { description = "Clipboard history" })
-
--- Shortcut reminder popup: Super + ? (Shift + /), two columns.
--- Edit ~/.config/hypr/shortcuts.txt to change the list ("── Name" lines start sections).
-hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd(
-    os.getenv("HOME") .. "/.config/hypr/scripts/shortcuts.py"
-), { description = "Show shortcut reminder" })
-
--- "Start floating" for both app menus (Shift + Enter)
-require("floatnext")
-
--- Super + R: fuzzel app menu; replaces the plain fuzzel bind from hyprland.lua
-hl.unbind(mainMod .. " + R")
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(scripts .. "fuzzel-apps.sh"), { description = "App menu (fuzzel)" })
-
--- Super + D: rofi app menu as an icon grid (~/.config/rofi/config.rasi); Super + R stays fuzzel.
--- The app list comes from scripts/rofi-apps.py: Shift + Enter / Shift + click start the app floating.
--- Without rofi installed it only shows a notification saying so.
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(
-    [[if command -v rofi >/dev/null; then ]] ..
-    [[rofi -modi "apps:$HOME/.config/hypr/scripts/rofi-apps.py,window,run" -show apps; ]] ..
-    [[else notify-send 'App grid' 'rofi is not installed: sudo apt install rofi'; fi]]
-), { description = "App grid (rofi)" })
-
--- Alt+Tab: focus the next window on this workspace
-hl.bind("ALT + Tab", hl.dsp.window.cycle_next(), { description = "Next window" })
-
--- Alt+Shift+Tab: focus the previous window on this workspace
-hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }), { description = "Previous window" })
 
 -- Thin gaps, borders and corners: 1 px at screen edges, 1 px gaps_in (added on each side, so 2 px between windows)
 hl.config({
@@ -116,9 +63,6 @@ require("tabs")
 -- Half-screen workspaces: Super + H
 require("half")
 
--- ThinkPad Fn row: volume, mic, brightness (with on-screen bar), display, airplane mode
-require("fnkeys")
-
 -- Keyboard layout (us / ru) remembered per window
 require("layouts")
 
@@ -128,9 +72,8 @@ require("rules")
 -- Fixed named workspaces (number + name), edit the list in workspaces.lua
 require("workspaces")
 
--- Ion3-style named workspaces (hypr/scripts/workspace.sh): type part of a name to jump,
--- or a new name to create one. Shift+Enter uses the typed text even if something matches.
-local wsScript = os.getenv("HOME") .. "/.config/hypr/scripts/workspace.sh"
-hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(wsScript .. " go"),     { description = "Go to / create named workspace" })
-hl.bind(mainMod .. " + SHIFT + W",  hl.dsp.exec_cmd(wsScript .. " move"),   { description = "Move window to named workspace" })
-hl.bind(mainMod .. " + CTRL + W",   hl.dsp.exec_cmd(wsScript .. " rename"), { description = "Rename current workspace" })
+-- "Start floating" for the app menus (Shift + Enter)
+require("floatnext")
+
+-- All personal keybindings; last, because they use functions from the files above
+require("keybindings")
