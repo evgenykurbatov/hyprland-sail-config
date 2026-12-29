@@ -78,7 +78,7 @@ hl.bind(mainMod .. " + Tab",         hl.dsp.group.next(), { description = "Next 
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.prev(), { description = "Previous tab" })
 
 -- Lock the group: no windows join or leave it until unlocked
-hl.bind(mainMod .. " + CTRL + T", hl.dsp.group.lock_active({ action = "toggle" }), { description = "Lock / unlock tab group" })
+hl.bind(mainMod .. " + CTRL + T", hl.dsp.group.lock({ action = "toggle" }), { description = "Lock / unlock tab group" })
 
 ---------------- Workspaces ----------------
 
