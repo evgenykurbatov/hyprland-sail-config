@@ -19,6 +19,7 @@ Inside `hypr/` (load order: [`hypr/README.md`](hypr/README.md)):
 
 - `hyprland.lua`: the upstream example config (monitor, look, default binds)
 - `local.lua`: personal changes: keyboard, locale, autostart, gaps
+- `keymap.xkb`: the keyboard map: layouts (us / ru), Super + Space, Right Alt + M as Greek prefix; check with `scripts/keymap-check.py`
 - `tabs.lua`: tabbed windows (Hyprland groups)
 - `half.lua`: Super + H, keep a window or tab group in the left half of the workspace
 - `layouts.lua`: keyboard layout (us / ru) remembered per window; new windows start in us
@@ -45,6 +46,7 @@ sudo apt install $(grep -v '^#' packages.txt)
 | Changed | Apply with |
 |---|---|
 | `hypr/*.lua` | saved files reload on their own, or `hyprctl reload` |
+| `hypr/keymap.xkb` | `hypr/scripts/keymap-reload.sh` (a plain reload keeps the old keymap) |
 | `waybar/*` | `pkill -SIGUSR2 waybar` |
 | `fuzzel/*` | nothing, next time the menu opens |
 | `rofi/*` | nothing, next time the grid opens |

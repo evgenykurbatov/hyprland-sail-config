@@ -2,15 +2,15 @@
 -- (written by user-setup.sh, Migration.md §4.3). Edit freely; it is never overwritten.
 -- Hyprland >= 0.55 uses Lua config; API reference: /usr/share/hypr/stubs/hl.meta.lua
 
--- Keyboard: US + RU, switch with Super+Space.
+-- Keyboard: US + RU, switch with Super+Space; Right Alt + M, then a letter, types the Greek one.
+-- All of that is in keymap.xkb (kb_file); kb_layout / kb_options are ignored while it is set.
 -- Click to focus by default (follow_mouse = 2: hovering a window only lets you scroll it),
 -- and the pointer stays put when the keyboard moves focus (no_warps).
 -- Super + Shift + F (keybindings.lua) switches to focus-follows-mouse and back.
 -- Touchpad scrolls "naturally" (content moves with the fingers); TrackPoint and mice don't.
 hl.config({
     input = {
-        kb_layout    = "us,ru",
-        kb_options   = "grp:win_space_toggle",
+        kb_file      = os.getenv("HOME") .. "/.config/hypr/keymap.xkb",
         follow_mouse = 2,
         touchpad     = { natural_scroll = true },
     },

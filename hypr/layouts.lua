@@ -5,7 +5,7 @@
 -- the layout that is active when they open. A config reload forgets the remembered layouts;
 -- open windows then keep the layout that is active when they next get focus.
 
-local NEW_WINDOW = 0      -- position in kb_layout (local.lua), from 0: us = 0, ru = 1
+local NEW_WINDOW = 0      -- position in keymap.xkb, from 0: us = 0, ru = 1
 
 local saved   = {}        -- window id -> layout
 local focused = nil       -- id of the focused window

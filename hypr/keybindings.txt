@@ -45,6 +45,7 @@ Super + Shift + S      Move window to scratchpad
 Print                  Screenshot area → clipboard
 Shift + Print          Full screenshot → ~/Pictures/Screenshots
 Super + Space          Switch layout US ↔ RU
+Right Alt + M, letter  Greek letter (a → α, Shift: Α)
 Click clipboard icon   Clipboard history
 Click bell icon        Notification panel
 Right-click bell icon  Older notifications

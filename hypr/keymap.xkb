@@ -1,0 +1,126 @@
+// ~/.config/hypr/keymap.xkb: the whole keyboard map, loaded by input.kb_file in local.lua.
+// It replaces kb_layout / kb_options: layouts and the layout switch key are set HERE.
+//
+//   US + RU, switched with Super + Space        (the "include" line below)
+//   Right Alt + M = Greek prefix: press it, then a letter, in either layout:  a -> α, Shift + d -> Δ
+//   Right Alt is AltGr (third level), no longer Alt; Shift + Right Alt is still Alt.
+//
+// How: Right Alt + M latches the fifth level for the next key, and the letter keys have the Greek
+// letters there (levels 5 / 6, and again on 7 / 8 in case Right Alt is still down). Apps get the
+// letter straight from the keymap, so nothing depends on their dead-key support.
+//
+// Why a file and not an option in ~/.config/xkb: Hyprland is installed with a file capability
+// (cap_sys_nice), and libxkbcommon then ignores everything under $HOME. Only this file, which
+// Hyprland opens itself, and the system folder /usr/share/X11/xkb (the includes) are read.
+//
+// The letters follow the X11 "dead_greek" table (j = θ, q = χ, w = ω, y = ψ; c and v have none).
+// They are written out twice per key: once for the US layout, once for RU.
+// After editing:  ~/.config/hypr/scripts/keymap-check.py    types test keys through this file
+//                 ~/.config/hypr/scripts/keymap-reload.sh   applies it ("hyprctl reload" does not)
+xkb_keymap {
+    xkb_keycodes { include "evdev+aliases(qwerty)" };
+    xkb_types    { include "complete" };
+    xkb_compat   { include "complete" };
+    xkb_symbols  {
+        include "pc+us+ru:2+inet(evdev)+group(win_space_toggle):1+group(win_space_toggle):2"
+
+        key <RALT> { type = "TWO_LEVEL", [ ISO_Level3_Shift, Meta_R ] };
+
+        // a
+        key <AC01> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_alpha, Greek_ALPHA, Greek_alpha, Greek_ALPHA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_alpha, Greek_ALPHA, Greek_alpha, Greek_ALPHA ] };
+        // b
+        key <AB05> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_beta, Greek_BETA, Greek_beta, Greek_BETA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_beta, Greek_BETA, Greek_beta, Greek_BETA ] };
+        // d
+        key <AC03> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_delta, Greek_DELTA, Greek_delta, Greek_DELTA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_delta, Greek_DELTA, Greek_delta, Greek_DELTA ] };
+        // e
+        key <AD03> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_epsilon, Greek_EPSILON, Greek_epsilon, Greek_EPSILON ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_epsilon, Greek_EPSILON, Greek_epsilon, Greek_EPSILON ] };
+        // f
+        key <AC04> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_phi, Greek_PHI, Greek_phi, Greek_PHI ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_phi, Greek_PHI, Greek_phi, Greek_PHI ] };
+        // g
+        key <AC05> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_gamma, Greek_GAMMA, Greek_gamma, Greek_GAMMA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_gamma, Greek_GAMMA, Greek_gamma, Greek_GAMMA ] };
+        // h
+        key <AC06> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_eta, Greek_ETA, Greek_eta, Greek_ETA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_eta, Greek_ETA, Greek_eta, Greek_ETA ] };
+        // i
+        key <AD08> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_iota, Greek_IOTA, Greek_iota, Greek_IOTA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_iota, Greek_IOTA, Greek_iota, Greek_IOTA ] };
+        // j
+        key <AC07> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_theta, Greek_THETA, Greek_theta, Greek_THETA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_theta, Greek_THETA, Greek_theta, Greek_THETA ] };
+        // k
+        key <AC08> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_kappa, Greek_KAPPA, Greek_kappa, Greek_KAPPA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_kappa, Greek_KAPPA, Greek_kappa, Greek_KAPPA ] };
+        // l
+        key <AC09> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_lamda, Greek_LAMDA, Greek_lamda, Greek_LAMDA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_lamda, Greek_LAMDA, Greek_lamda, Greek_LAMDA ] };
+        // m
+        key <AB07> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, ISO_Level5_Latch, ISO_Level5_Latch, Greek_mu, Greek_MU, Greek_mu, Greek_MU ],
+            [ NoSymbol, NoSymbol, ISO_Level5_Latch, ISO_Level5_Latch, Greek_mu, Greek_MU, Greek_mu, Greek_MU ] };
+        // n
+        key <AB06> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_nu, Greek_NU, Greek_nu, Greek_NU ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_nu, Greek_NU, Greek_nu, Greek_NU ] };
+        // o
+        key <AD09> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_omicron, Greek_OMICRON, Greek_omicron, Greek_OMICRON ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_omicron, Greek_OMICRON, Greek_omicron, Greek_OMICRON ] };
+        // p
+        key <AD10> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_pi, Greek_PI, Greek_pi, Greek_PI ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_pi, Greek_PI, Greek_pi, Greek_PI ] };
+        // q
+        key <AD01> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_chi, Greek_CHI, Greek_chi, Greek_CHI ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_chi, Greek_CHI, Greek_chi, Greek_CHI ] };
+        // r
+        key <AD04> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_rho, Greek_RHO, Greek_rho, Greek_RHO ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_rho, Greek_RHO, Greek_rho, Greek_RHO ] };
+        // s
+        key <AC02> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_sigma, Greek_SIGMA, Greek_sigma, Greek_SIGMA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_sigma, Greek_SIGMA, Greek_sigma, Greek_SIGMA ] };
+        // t
+        key <AD05> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_tau, Greek_TAU, Greek_tau, Greek_TAU ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_tau, Greek_TAU, Greek_tau, Greek_TAU ] };
+        // u
+        key <AD07> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_upsilon, Greek_UPSILON, Greek_upsilon, Greek_UPSILON ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_upsilon, Greek_UPSILON, Greek_upsilon, Greek_UPSILON ] };
+        // w
+        key <AD02> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_omega, Greek_OMEGA, Greek_omega, Greek_OMEGA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_omega, Greek_OMEGA, Greek_omega, Greek_OMEGA ] };
+        // x
+        key <AB02> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_xi, Greek_XI, Greek_xi, Greek_XI ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_xi, Greek_XI, Greek_xi, Greek_XI ] };
+        // y
+        key <AD06> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_psi, Greek_PSI, Greek_psi, Greek_PSI ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_psi, Greek_PSI, Greek_psi, Greek_PSI ] };
+        // z
+        key <AB01> { type[Group1] = "EIGHT_LEVEL_ALPHABETIC", type[Group2] = "EIGHT_LEVEL_ALPHABETIC",
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_zeta, Greek_ZETA, Greek_zeta, Greek_ZETA ],
+            [ NoSymbol, NoSymbol, NoSymbol, NoSymbol, Greek_zeta, Greek_ZETA, Greek_zeta, Greek_ZETA ] };
+    };
+};
