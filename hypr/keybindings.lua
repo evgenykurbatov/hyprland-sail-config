@@ -106,7 +106,6 @@ if has("/usr/bin/swayosd-client") then
         { "XF86AudioMute",         "--output-volume mute-toggle",             "Mute speakers",        false },
         { "XF86AudioLowerVolume",  "--output-volume -5",                      "Volume down",          true  },
         { "XF86AudioRaiseVolume",  "--output-volume +5 --max-volume 100",     "Volume up",            true  },
-        { "XF86AudioMicMute",      "--input-volume mute-toggle",              "Microphone on / off",  false },
         { "XF86MonBrightnessDown", "--brightness -5",                         "Brightness down",      true  },
         { "XF86MonBrightnessUp",   "--brightness +5",                         "Brightness up",        true  },
         { "XF86AudioPlay",         "--playerctl play-pause",                  "Play / pause",         false },
@@ -119,6 +118,12 @@ if has("/usr/bin/swayosd-client") then
         hl.bind(k[1], hl.dsp.exec_cmd(osd .. k[2]),
             { locked = true, repeating = k[4], description = k[3] })
     end
+
+    -- F4: swayosd 0.3.0 changes the microphone volume but its "--input-volume mute-toggle" does
+    -- nothing, so mic-mute.sh mutes every microphone with wpctl and swayosd only shows the result.
+    hl.unbind("XF86AudioMicMute")
+    hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/mic-mute.sh"),
+        { locked = true, description = "Microphone on / off" })
 end
 
 -- F7: display layout (arrange / mirror monitors)

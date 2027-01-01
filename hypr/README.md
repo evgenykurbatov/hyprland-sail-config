@@ -67,7 +67,7 @@ Hyprland start / reload
 
 ## Not part of the Lua chain
 
-- `scripts/workspace.sh`, `scripts/keybindings.py`, `scripts/airplane.sh`: run only when their keys are pressed.
+- `scripts/workspace.sh`, `scripts/keybindings.py`, `scripts/airplane.sh`, `scripts/mic-mute.sh`: run only when their keys are pressed.
 - `scripts/rofi-apps.py`: the app list rofi shows on Super + D; starts the chosen app, floating on
   Shift + Enter / Shift + click. Usage counts for sorting: `~/.cache/rofi-apps-history.json`.
 - `scripts/notifications.py`: `log` is run by swaync for every notification (`swaync/config.json`),
